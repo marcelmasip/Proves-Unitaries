@@ -17,11 +17,11 @@ public class Receipt {
     }
 
     public void addLine(String productID, int numUnits) throws IsClosedException, DoesNotExistException {
-        if(numUnits < 1){
-            throw new IllegalArgumentException("S'ha d'introduir al menys un producte.");
-        }
         if(isClosed){
             throw new IsClosedException("Rebut tancat");
+        }
+        if(numUnits < 1){
+            throw new IllegalArgumentException("S'ha d'introduir al menys un producte.");
         }
         BigDecimal preu = BDProductes.getPrice(productID);
         preu = preu.multiply(new BigDecimal(numUnits));

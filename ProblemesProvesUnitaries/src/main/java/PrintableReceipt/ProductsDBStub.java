@@ -17,6 +17,9 @@ public class ProductsDBStub implements ProductsDB {
         throw new DoesNotExistException("Producte no trobat a la base de dades.");
     }
     public void addProduct(String id, BigDecimal price) {
+        if(price.compareTo(new BigDecimal("0.0")) < 0){
+            throw new IllegalArgumentException("Introduir preu major que 0");
+        }
         BaseDeDades.put(id, new ProductDTO());
         BaseDeDades.get(id).setPrice(price);
     }

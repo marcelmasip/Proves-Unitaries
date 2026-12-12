@@ -25,6 +25,9 @@ public class Receipt {
         if(isClosed){
             throw new IsClosedException("Rebut tancat");
         }
+        if(numUnits < 1){
+            throw new IllegalArgumentException("S'ha d'introduir al menys un producte.");
+        }
         ProductDTO product = BDProductes.getProduct(productID);
         BigDecimal preu = product.getPrice();
         preu = preu.multiply(new BigDecimal(numUnits));
